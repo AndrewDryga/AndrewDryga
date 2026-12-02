@@ -55,6 +55,15 @@ if (projects.length > 0) {
   counts.push(`${projects.length} ${projects.length === 1 ? "project" : "projects"}`);
 }
 const entryCounts = counts.join(" and ") || "0 results";
+// Give a tag a definition when its name alone is unclear.
+const tagDefinitions: Partial<Record<string, string>> = {
+  acp: "The Agent Client Protocol (ACP) lets a code editor send tasks to a coding agent and show its progress.",
+  mcp: "The Model Context Protocol (MCP) lets an AI application ask a server for data or call a tool the server provides.",
+  mix: "Mix is Elixir’s build tool. It compiles projects, runs tests and manages dependencies.",
+  otp: "In Erlang and Elixir, OTP means Open Telecom Platform. Its libraries include supervisors that can restart a process when it crashes.",
+  sagas: "In a saga, each step commits its own transaction. If a later step fails, a compensating transaction can undo the effects of an earlier one.",
+};
+const definition = tagDefinitions[lowerTag];
 const title = `${displayTag}: projects and articles | Andrew Dryga`;
 const description = `${entryCounts} tagged ${displayTag} in Andrew Dryga’s portfolio.`;
 ---
@@ -79,6 +88,7 @@ const description = `${entryCounts} tagged ${displayTag} in Andrew Dryga’s por
         <p class="text-muted-foreground max-w-2xl text-sm">
           {entryCounts}
         </p>
+        {definition && <p class="mt-2 max-w-2xl text-sm text-muted-foreground">{definition}</p>}
       </header>
 
       <!-- Blog Posts -->
