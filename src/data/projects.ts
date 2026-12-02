@@ -36,6 +36,8 @@ export const featuredProjects: Project[] = [
       "Redis",
       "PostgreSQL",
       "Cassandra",
+      "CI/CD",
+      "SQL",
       "Typesense",
       "Riak",
       "HAProxy",

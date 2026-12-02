@@ -114,6 +114,8 @@ I moved everything to GitHub Actions (**$24k/year saved**) and built a proper CI
 
 First we moved the data off Scylla Cloud and onto a Cassandra cluster we ran ourselves in GCP. Then we moved off GCP entirely. Cassandra and every service now run on bare metal we built and own, with Nomad scheduling the workloads. One CAPEX investment and a huge reduction in OPEX.
 
+The [Cassandra migration report](https://emisar.dev/use-cases/cassandra-migration) shows how we moved the live cluster and checked it before switching production traffic.
+
 ---
 
 ## What I Learned
