@@ -4,6 +4,7 @@ import Header from "../../components/Header.astro";
 import SectionHeader from "../../components/SectionHeader.astro";
 import ProjectListSchema from "../../components/ProjectListSchema.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
+import Button from "../../components/ui/Button.astro";
 import { allProjects, projectCategories } from "../../data/projects";
 
 
@@ -61,7 +62,7 @@ function categoryHref(cat: string) {
         accentColor="green"
         description="Selected work - from national platforms to open-source. Focused on clear outcomes, reliability, and simple designs that scale."
       >
-        <div class="flex flex-wrap gap-2 mt-8 md:mt-12">
+        <div class="flex flex-wrap items-center gap-2 mt-8 md:mt-12">
           {
             ["All", ...projectCategories.filter((c) => c !== "All")].map(
               (cat) => {
@@ -82,8 +83,15 @@ function categoryHref(cat: string) {
               },
             )
           }
+          <Button
+            href="/tags/"
+            variant="outline"
+            size="sm"
+            class="border-border/50 text-muted-foreground"
+          >
+            Browse by topic
+          </Button>
         </div>
-        <a class="mt-4 inline-block text-sm text-terminal-cyan underline underline-offset-4" href="/tags/">Browse by topic</a>
       </SectionHeader>
 
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">

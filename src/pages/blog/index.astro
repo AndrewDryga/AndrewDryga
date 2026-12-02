@@ -3,6 +3,7 @@ import BaseLayout from "../../components/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import SectionHeader from "../../components/SectionHeader.astro";
 import BlogCard from "../../components/BlogCard.astro";
+import Button from "../../components/ui/Button.astro";
 import {
   getBlogCategories,
   loadBlogSummaries,
@@ -102,26 +103,36 @@ function categoryHref(cat: string | null) {
               })
             }
           </div>
-          <a
-            href="/rss.xml"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden sm:inline-flex px-3 py-1.5 rounded-md font-mono text-sm border border-border text-muted-foreground hover:text-terminal-yellow hover:border-terminal-yellow/60 transition-colors items-center gap-1.5"
-            title="RSS Feed"
-          >
-            <svg
-              class="h-3.5 w-3.5"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
+          <div class="ml-auto flex w-full items-center justify-end gap-3 sm:w-auto">
+            <Button
+              href="/tags/"
+              variant="outline"
+              size="sm"
+              class="border-border/50 text-muted-foreground"
             >
-              <circle cx="6.18" cy="17.82" r="2.18"></circle>
-              <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"></path>
-            </svg>
-            <span class="hidden sm:inline">RSS</span>
-          </a>
+              Browse by topic
+            </Button>
+            <Button
+              href="/rss.xml"
+              variant="outline"
+              size="sm"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="max-sm:hidden border-border/50 text-muted-foreground"
+              title="RSS Feed"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <circle cx="6.18" cy="17.82" r="2.18"></circle>
+                <path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"></path>
+              </svg>
+              RSS
+            </Button>
+          </div>
         </div>
-        <a class="mt-4 inline-block text-sm text-terminal-cyan underline underline-offset-4" href="/tags/">Browse by topic</a>
       </SectionHeader>
 
       <!-- Blog Posts Grid -->
